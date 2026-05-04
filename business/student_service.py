@@ -82,6 +82,41 @@ class StudentService:
         avg = sum(int(s.get("age", 0)) for s in students) / total
         return {"total": total, "average_age": round(avg, 2)}
 
+    def search_students(self, filters: dict[str, Any]) -> List[StudentDTO]:
+        students = self.repo.get_all()
+
+        def matches(student: dict[str, Any]) -> bool:
+            if "career" in filters and filters["career"]:
+                if str(student.get("career", "")).lower() != str(filters["career"]).lower():
+                    return False
+            if "semester" in filters and filters["semester"] is not None:
+                try:
+                    if int(student.get("semester", 0)) != int(filters["semester"]):
+                        return False
+                except Exception:
+                    return False
+            if "min_age" in filters and filters["min_age"] is not None:
+                try:
+                    if int(student.get("age", 0)) < int(filters["min_age"]):
+                        return False
+                except Exception:
+                    return False
+            if "max_age" in filters and filters["max_age"] is not None:
+                try:
+                    if int(student.get("age", 0)) > int(filters["max_age"]):
+                        return False
+                except Exception:
+                    return False
+            if "name" in filters and filters["name"]:
+                if str(filters["name"]).lower() not in str(student.get("name", "")).lower():
+                    return False
+            if "email" in filters and filters["email"]:
+                if str(filters["email"]).lower() not in str(student.get("email", "")).lower():
+                    return False
+            return True
+
+        return [StudentDTO(**s) for s in students if matches(s)]
+
     def get_student(self, student_id: int) -> Optional[StudentDTO]:
         try:
             student_id = int(student_id)
@@ -119,3 +154,5 @@ class StudentService:
         if not ok:
             return {"error": "Estudiante no encontrado"}
         return {"deleted": True}
+    
+    

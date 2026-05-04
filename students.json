@@ -16,5 +16,14 @@
     "career": "Ingeniería de Sistemas",
     "semester": 10,
     "created_at": "2026-04-29T11:35:41.815112"
+  },
+  {
+    "id": 3,
+    "name": "Carlos Ramírez",
+    "email": "carlos.ramirez@universidad.edu.co",
+    "age": 21,
+    "career": "Ingeniería de Sistemas",
+    "semester": 5,
+    "created_at": "2026-05-04T08:38:48.478859"
   }
 ]
